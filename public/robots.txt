@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+# Replace with the production domain before launch
+Sitemap: https://www.jaineela.example/sitemap.xml
