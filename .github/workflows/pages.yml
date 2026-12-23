@@ -37,6 +37,8 @@ jobs:
           VITE_API_URL: ${{ vars.VITE_API_URL }}
       - name: Add SPA route fallback
         run: cp dist/index.html dist/404.html
+      - name: Disable Jekyll processing
+        run: touch dist/.nojekyll
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
