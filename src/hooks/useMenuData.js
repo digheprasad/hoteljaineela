@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { DEFAULT_CATEGORIES } from '../data/categories';
+import { SAMPLE_MENU_ITEMS } from '../data/sampleMenu';
 import { api } from '../services/api';
 
 export default function useMenuData() {
   const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [isDemoMenu, setIsDemoMenu] = useState(false);
 
   useEffect(() => {
     Promise.all([api.getCategories(), api.getMenu()])
@@ -14,9 +15,12 @@ export default function useMenuData() {
         setCategories(nextCategories);
         setItems(nextItems);
       })
-      .catch(() => setError('We couldn’t load the menu. Please try again in a moment.'))
+      .catch(() => {
+        setItems(SAMPLE_MENU_ITEMS);
+        setIsDemoMenu(true);
+      })
       .finally(() => setLoading(false));
   }, []);
 
-  return { categories, items, loading, error };
+  return { categories, items, loading, isDemoMenu };
 }

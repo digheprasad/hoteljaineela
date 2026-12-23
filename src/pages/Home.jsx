@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { FiArrowDown, FiArrowUpRight, FiClock, FiMapPin } from 'react-icons/fi';
 import { motion } from 'framer-motion';
 import FoodCard from '../components/FoodCard';
+import { SAMPLE_FEATURED_ITEMS } from '../data/sampleMenu';
 import { api } from '../services/api';
 
 const restaurantSchema = {
@@ -25,9 +26,14 @@ const restaurantSchema = {
 
 export default function Home() {
   const [featured, setFeatured] = useState([]);
-  const [error, setError] = useState('');
+  const [isDemoMenu, setIsDemoMenu] = useState(false);
   useEffect(() => {
-    api.getFeatured().then(setFeatured).catch(() => setError('Our favourites are taking a moment to arrive.'));
+    api.getFeatured()
+      .then(setFeatured)
+      .catch(() => {
+        setFeatured(SAMPLE_FEATURED_ITEMS);
+        setIsDemoMenu(true);
+      });
   }, []);
 
   return (
@@ -78,10 +84,10 @@ export default function Home() {
             <div><span className="eyebrow">FROM OUR KITCHEN</span><h2>Worth coming <i>back for.</i></h2></div>
             <Link className="text-link" to="/menu">View full menu <FiArrowUpRight /></Link>
           </div>
-          {error && <p className="inline-notice">{error}</p>}
+          {isDemoMenu && <p className="inline-notice">Showing sample dishes because the live menu service is unavailable. Prices and availability may differ.</p>}
           {featured.length > 0
             ? <div className="food-grid">{featured.slice(0, 3).map((item, index) => <FoodCard key={item.id} item={item} index={index} />)}</div>
-            : !error && <div className="featured-loading"><span className="spinner" /> Preparing the favourites…</div>}
+            : <div className="featured-loading"><span className="spinner" /> Preparing the favourites…</div>}
         </div>
       </section>
 

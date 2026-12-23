@@ -80,7 +80,7 @@ This repository includes a GitHub Actions workflow for `https://digheprasad.gith
 
 To load live menu data and enable admin functions, set the Actions variable `VITE_API_URL` to the public HTTPS origin of the separately hosted API (no trailing slash and no `/api` suffix). Configure that API's `CLIENT_ORIGIN` as `https://digheprasad.github.io` and `PUBLIC_MENU_URL` as `https://digheprasad.github.io/hoteljaineela/menu`.
 
-The API host must allow credentialed CORS from the GitHub Pages origin. Add the API URL before relying on menu data, login, image uploads or admin functions. The static homepage can render without it, but the live menu requires the API.
+The API host must allow credentialed CORS from the GitHub Pages origin. Without the API, customer pages show clearly marked sample dishes; these are not saved or synced. Menu edits, login and image uploads require a deployed API with persistent storage.
 
 #### Netlify or Vercel
 

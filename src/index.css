@@ -165,6 +165,7 @@ h1 i, h2 i { color: var(--gold); font-weight: 400; }
 .search-field button { display: grid; padding: 2px; border: 0; color: #9d978c; background: none; }
 .menu-results-heading { display: flex; justify-content: space-between; margin-bottom: 18px; color: #8d887d; font-size: 9px; letter-spacing: .15em; }
 .menu-results-heading span:last-child { letter-spacing: .04em; }
+.menu-service-notice { margin: -18px 0 24px; padding: 12px 14px; border-left: 2px solid var(--gold); color: #c9c0b1; background: #24221c; font-size: 11px; line-height: 1.6; }
 .menu-section .food-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; }
 .unavailable { opacity: .65; }
 .unavailable-label { position: absolute; inset: 0; display: grid; place-items: center; color: white; background: #17161291; font-size: 12px; font-weight: 600; letter-spacing: .06em; }
