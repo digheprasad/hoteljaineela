@@ -26,7 +26,7 @@ export default function Navbar() {
               {link.label}
             </NavLink>
           ))}
-          <a className="button button-outline nav-reserve" href="/#visit">Find us <FiArrowUpRight /></a>
+          <Link className="button button-outline nav-reserve" to="/#visit" onClick={() => setOpen(false)}>Find us <FiArrowUpRight /></Link>
         </div>
       </nav>
     </header>

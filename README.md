@@ -74,6 +74,19 @@ The API initializes tables and sample content on first launch. The initial admin
 
 ### 2. Deploy the frontend
 
+#### GitHub Pages
+
+This repository includes a GitHub Actions workflow for the project URL `https://digheprasad.github.io/hoteljaineela/`.
+
+1. In **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**.
+2. In **Settings → Secrets and variables → Actions → Variables**, add `VITE_API_URL` with the public HTTPS origin of the already deployed API (no trailing slash and no `/api` suffix).
+3. Configure the API's `CLIENT_ORIGIN` as `https://digheprasad.github.io` and `PUBLIC_MENU_URL` as `https://digheprasad.github.io/hoteljaineela/menu`.
+4. Push to `main`. The workflow builds Vite with the `/hoteljaineela/` base, creates a GitHub Pages SPA fallback, and deploys `dist`.
+
+The API host must allow credentialed CORS from the GitHub Pages origin. Add the API URL before relying on menu data, login, image uploads or admin functions. The static homepage can render without it, but the live menu requires the API.
+
+#### Netlify or Vercel
+
 For Netlify or Vercel, import the repository and set:
 
 - Build command: `npm run build`

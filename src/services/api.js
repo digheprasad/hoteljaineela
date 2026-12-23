@@ -1,8 +1,9 @@
 const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+const PLACEHOLDER_IMAGE = `${import.meta.env.BASE_URL}food-placeholder.svg`;
 
 export function assetUrl(url) {
   if (url?.startsWith('/uploads/')) return `${API_BASE}${url}`;
-  return url || '/food-placeholder.svg';
+  return url || PLACEHOLDER_IMAGE;
 }
 
 async function request(path, options = {}) {

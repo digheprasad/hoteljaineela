@@ -61,7 +61,7 @@ export default function ItemFormDialog({ item, categories, onClose, onSave }) {
           </div>
           <label>Image URL<input type="url" maxLength={1000} value={form.image_url.startsWith('/uploads/') ? '' : form.image_url} onChange={(event) => change('image_url', event.target.value)} placeholder="https://…" /></label>
           <label className="upload-button"><FiImage />{uploading ? 'Uploading image…' : 'Upload an image (JPG, PNG or WebP, max 5 MB)'}<input type="file" accept="image/jpeg,image/png,image/webp" disabled={uploading} onChange={handleUpload} /></label>
-          {form.image_url && <div className="image-preview"><img src={assetUrl(form.image_url)} alt="Dish preview" onError={(event) => { event.currentTarget.src = '/food-placeholder.svg'; }} /><span>Image preview</span></div>}
+          {form.image_url && <div className="image-preview"><img src={assetUrl(form.image_url)} alt="Dish preview" onError={(event) => { event.currentTarget.src = assetUrl(''); }} /><span>Image preview</span></div>}
           <div className="form-checks">
             <label><input type="checkbox" checked={form.bestseller} onChange={(event) => change('bestseller', event.target.checked)} /> Bestseller</label>
             <label><input type="checkbox" checked={form.chef_special} onChange={(event) => change('chef_special', event.target.checked)} /> Chef&apos;s special</label>

@@ -9,7 +9,7 @@ export default function FoodCard({ item, index = 0 }) {
   return (
     <motion.article className={`food-card ${!item.available ? 'unavailable' : ''}`} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.42, delay: Math.min(index % 3, 2) * 0.07 }}>
       <div className="food-image-wrap">
-        <img src={assetUrl(item.image_url)} alt={item.name} loading="lazy" decoding="async" onError={(event) => { event.currentTarget.src = '/food-placeholder.svg'; }} />
+        <img src={assetUrl(item.image_url)} alt={item.name} loading="lazy" decoding="async" onError={(event) => { event.currentTarget.src = assetUrl(''); }} />
         <span className={`diet-dot ${item.type === 'veg' ? 'veg' : 'non-veg'}`} aria-label={item.type === 'veg' ? 'Vegetarian' : 'Non-vegetarian'} title={item.type === 'veg' ? 'Vegetarian' : 'Non-vegetarian'} />
         {item.available && <span className="availability-label">Available</span>}
         <div className="food-labels">
