@@ -76,12 +76,9 @@ The API initializes tables and sample content on first launch. The initial admin
 
 #### GitHub Pages
 
-This repository includes a GitHub Actions workflow for the project URL `https://digheprasad.github.io/hoteljaineela/`.
+This repository includes a GitHub Actions workflow for `https://digheprasad.github.io/hoteljaineela/`. It builds with the project-site base path, creates the SPA fallback, deploys the Pages artifact, and refreshes the compiled files at the repository root for branch-based Pages. Push to `main` to publish; no Pages source change is required.
 
-1. In **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**.
-2. In **Settings → Secrets and variables → Actions → Variables**, add `VITE_API_URL` with the public HTTPS origin of the already deployed API (no trailing slash and no `/api` suffix).
-3. Configure the API's `CLIENT_ORIGIN` as `https://digheprasad.github.io` and `PUBLIC_MENU_URL` as `https://digheprasad.github.io/hoteljaineela/menu`.
-4. Push to `main`. The workflow builds Vite with the `/hoteljaineela/` base, creates a GitHub Pages SPA fallback, and deploys `dist`.
+To load live menu data and enable admin functions, set the Actions variable `VITE_API_URL` to the public HTTPS origin of the separately hosted API (no trailing slash and no `/api` suffix). Configure that API's `CLIENT_ORIGIN` as `https://digheprasad.github.io` and `PUBLIC_MENU_URL` as `https://digheprasad.github.io/hoteljaineela/menu`.
 
 The API host must allow credentialed CORS from the GitHub Pages origin. Add the API URL before relying on menu data, login, image uploads or admin functions. The static homepage can render without it, but the live menu requires the API.
 
@@ -100,9 +97,9 @@ After deployment, test `/`, `/menu`, `/admin/login`, menu search/filtering, an a
 
 ## Google Search Console
 
-1. Replace the example hostname in `index.html`, `public/robots.txt`, and `public/sitemap.xml` with the production domain. Set `VITE_SITE_URL` to that same canonical origin and rebuild.
+1. Replace the example hostname in `web/index.html`, `public/robots.txt`, and `public/sitemap.xml` with the production domain. Set `VITE_SITE_URL` to that same canonical origin and rebuild.
 2. Add the site as a Domain or URL-prefix property in Google Search Console.
-3. For HTML-tag verification, replace `REPLACE_WITH_GOOGLE_SEARCH_CONSOLE_TOKEN` in `index.html` with the token Google provides, deploy, then click Verify. DNS verification is also supported by Google.
+3. For HTML-tag verification, replace `REPLACE_WITH_GOOGLE_SEARCH_CONSOLE_TOKEN` in `web/index.html` with the token Google provides, deploy, then click Verify. DNS verification is also supported by Google.
 4. Open `https://YOUR-FRONTEND-DOMAIN/sitemap.xml` and submit that URL under **Sitemaps** in Search Console.
 5. Confirm `https://YOUR-FRONTEND-DOMAIN/robots.txt` points to the deployed sitemap. Admin routes are excluded from crawling.
 

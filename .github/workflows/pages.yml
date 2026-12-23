@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -39,6 +39,17 @@ jobs:
         run: cp dist/index.html dist/404.html
       - name: Disable Jekyll processing
         run: touch dist/.nojekyll
+      - name: Publish built site for branch-based Pages
+        run: |
+          rm -rf assets
+          cp -R dist/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f index.html 404.html .nojekyll assets favicon.png favicon.svg food-placeholder.svg robots.txt sitemap.xml
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish compiled GitHub Pages site [skip ci]"
+            git push origin HEAD:main
+          fi
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
